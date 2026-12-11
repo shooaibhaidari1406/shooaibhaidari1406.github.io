@@ -1,0 +1,60 @@
+{
+  "app": {
+    "name": "Color Sort Sortora",
+    "shortName": "Sortora",
+    "packageName": "com.sortora.colorsort",
+    "version": "1.2.0",
+    "platform": "Android",
+    "category": "Puzzle",
+    "offlinePlaySupported": true
+  },
+  "gameplay": {
+    "modes": [
+      {
+        "id": "classic",
+        "name": "Classic Ball Sort",
+        "description": "Sort the colored balls into matching tubes.",
+        "levels": 1000,
+        "skins": 6
+      },
+      {
+        "id": "water",
+        "name": "Water Sort",
+        "description": "Pour matching liquids into each bottle.",
+        "levels": 1000,
+        "skins": 6
+      },
+      {
+        "id": "mystery",
+        "name": "Mystery Sort",
+        "description": "Hidden colors reveal only as you uncover them.",
+        "levels": 1000,
+        "skins": 6
+      },
+      {
+        "id": "timerush",
+        "name": "Time Rush",
+        "description": "Beat the clock and chain combos for bonus time.",
+        "levels": 1000,
+        "skins": 6
+      }
+    ],
+    "totalSkins": 24,
+    "colorBlindMode": true,
+    "dailyRewardDays": 7
+  },
+  "privacy": {
+    "developerCollectsPersonalData": false,
+    "userAccountsRequired": false,
+    "localStorageOnly": true,
+    "localStorageKey": "csm_save_v1",
+    "thirdPartyAdNetworks": [
+      {
+        "name": "Google AdMob",
+        "provider": "Google LLC",
+        "policyUrl": "https://policies.google.com/privacy",
+        "formats": ["banner", "interstitial", "rewarded"]
+      }
+    ]
+  }
+}

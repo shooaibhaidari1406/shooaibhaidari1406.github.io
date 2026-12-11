@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms of Use — Color Sort Sortora</title>
+    <meta
+      name="description"
+      content="Terms of Use for the Color Sort Sortora Android mobile puzzle game."
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="6" y="3" width="12" height="18" rx="6" stroke="#FFC83D" stroke-width="2" />
+              <circle cx="12" cy="15.5" r="3" fill="#FF3B5C" />
+              <circle cx="12" cy="9.5" r="3" fill="#22D3EE" />
+            </svg>
+          </span>
+          <span class="brand-title">COLOR SORT <span class="gold">SORTORA</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="./index.html">Home</a>
+          <a class="nav-link" href="./privacy.html">Privacy Policy</a>
+          <a class="nav-link active" href="./terms.html">Terms</a>
+          <a class="nav-link" href="./support.html">Support</a>
+        </nav>
+      </header>
+
+      <main class="doc-card">
+        <div class="doc-header">
+          <h1>Terms of Use</h1>
+          <div class="doc-meta">
+            App: <strong>Color Sort Sortora</strong> &middot; Effective Date:
+            <strong>December 11, 2026</strong>
+          </div>
+        </div>
+
+        <h2>1. Acceptance of Terms</h2>
+        <p>
+          By downloading, installing, or playing <strong>Color Sort Sortora</strong>, you agree to
+          these Terms of Use and our <a href="./privacy.html">Privacy Policy</a>. If you do not
+          agree, please do not use the App.
+        </p>
+
+        <h2>2. License to Play</h2>
+        <p>
+          <span class="js-dev-name">Sortora Studio</span> grants you a limited, non-exclusive,
+          non-transferable, revocable license to download and use Color Sort Sortora for personal,
+          non-commercial entertainment on compatible Android devices.
+        </p>
+
+        <h2>3. Virtual Coins &amp; Skins</h2>
+        <p>
+          In-game coins, daily rewards, extra tubes, hints, and skins are virtual items earned
+          through gameplay or optional rewarded advertisements. Virtual items have no real-world
+          monetary value, cannot be exchanged for real currency, and are stored locally on your
+          device.
+        </p>
+
+        <h2>4. Advertisements</h2>
+        <p>
+          Color Sort Sortora is provided free of charge and supported by third-party advertisements
+          (Google AdMob). Rewarded ads are strictly optional and grant the stated in-game reward
+          only after the ad is completed.
+        </p>
+
+        <h2>5. Intellectual Property</h2>
+        <p>
+          All game artwork, code, themes, audio synthesis, and branding in Color Sort Sortora belong
+          to <span class="js-dev-name">Sortora Studio</span>. You may not copy, modify,
+          redistribute, reverse-engineer, or resell the App except as permitted by applicable law.
+        </p>
+
+        <h2>6. Disclaimer &amp; Limitation of Liability</h2>
+        <p>
+          The App is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without warranties
+          of any kind. Because progress is saved locally on your device, we are not responsible for
+          lost local game progress resulting from device resets, clearing app storage, or
+          uninstalling the App.
+        </p>
+
+        <h2>7. Changes &amp; Contact</h2>
+        <p>
+          We may update these Terms of Use at any time by publishing an updated version on this
+          page. Questions can be sent to
+          <a class="js-email-link" href="mailto:shooaibhaidari1406@gmail.com">
+            shooaibhaidari1406@gmail.com
+          </a>.
+        </p>
+      </main>
+
+      <footer class="site-footer">
+        <div>
+          &copy; <span id="copy-year">2026</span>
+          <span class="js-dev-name">Sortora Studio</span>
+        </div>
+        <div class="footer-links">
+          <a href="./index.html">Home</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./support.html">Support</a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        fetch('./site.json')
+          .then(function (r) {
+            return r.ok ? r.json() : null;
+          })
+          .then(function (data) {
+            if (!data) return;
+            if (data.developerName) {
+              document.querySelectorAll('.js-dev-name').forEach(function (el) {
+                el.textContent = data.developerName;
+              });
+            }
+            if (data.contactEmail) {
+              document.querySelectorAll('.js-email-link').forEach(function (el) {
+                el.href = 'mailto:' + data.contactEmail;
+                el.textContent = data.contactEmail;
+              });
+            }
+            var year = document.getElementById('copy-year');
+            if (year && data.copyrightYear) year.textContent = data.copyrightYear;
+          })
+          .catch(function () {});
+      })();
+    </script>
+  </body>
+</html>

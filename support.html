@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support &amp; Data Deletion — Color Sort Sortora</title>
+    <meta
+      name="description"
+      content="Player support, FAQ, and local data deletion instructions for Color Sort Sortora."
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="6" y="3" width="12" height="18" rx="6" stroke="#FFC83D" stroke-width="2" />
+              <circle cx="12" cy="15.5" r="3" fill="#FF3B5C" />
+              <circle cx="12" cy="9.5" r="3" fill="#22D3EE" />
+            </svg>
+          </span>
+          <span class="brand-title">COLOR SORT <span class="gold">SORTORA</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="./index.html">Home</a>
+          <a class="nav-link" href="./privacy.html">Privacy Policy</a>
+          <a class="nav-link" href="./terms.html">Terms</a>
+          <a class="nav-link active" href="./support.html">Support</a>
+        </nav>
+      </header>
+
+      <main class="doc-card">
+        <div class="doc-header">
+          <h1>Support &amp; Help</h1>
+          <div class="doc-meta">
+            App: <strong>Color Sort Sortora</strong> &middot; Need help? Email us anytime.
+          </div>
+        </div>
+
+        <h2>Contact Support</h2>
+        <p>
+          If you experience a bug, have feedback, or need help with Color Sort Sortora, please email
+          our support team and include your Android device model and Android version:
+        </p>
+        <p>
+          <a class="btn btn-primary js-email-btn" href="mailto:shooaibhaidari1406@gmail.com">
+            Email Support: shooaibhaidari1406@gmail.com
+          </a>
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+        <ul>
+          <li>
+            <strong>Can I play offline?</strong> Yes! All 4,000 levels across all 4 modes and all 24
+            skins work 100% offline. Internet is only needed when loading optional rewarded ads or
+            standard AdMob ads.
+          </li>
+          <li>
+            <strong>How do I turn on Color-Blind Symbols?</strong> Open
+            <strong>Settings</strong> from the top-left of the Home screen and toggle
+            <strong>Color-Blind Mode</strong> on to display distinct shapes on every color.
+          </li>
+          <li>
+            <strong>How do Extra Tubes work?</strong> You can add up to 3 extra empty tubes per
+            level (using a rewarded ad or 100 coins per tube). Extra tubes stay if you tap
+            <strong>Restart</strong> on that level and reset to 0/3 on the next level.
+          </li>
+        </ul>
+
+        <h2 id="data-deletion">How to Delete Your Game Data</h2>
+        <p>
+          Color Sort Sortora does not create accounts or store personal data on external servers.
+          All game progress, coins, unlocked skins, and preferences are stored only on your Android
+          device. To permanently delete all local game data:
+        </p>
+        <ul>
+          <li>
+            Open Android <strong>Settings &rarr; Apps &rarr; Color Sort Sortora &rarr; Storage</strong>
+            and tap <strong>Clear storage / Clear data</strong>; or
+          </li>
+          <li>Uninstall <strong>Color Sort Sortora</strong> from your device.</li>
+        </ul>
+        <p>
+          To reset your Android Advertising ID used by Google AdMob, open Android
+          <strong>Settings &rarr; Google &rarr; Ads &rarr; Reset advertising ID</strong> or
+          <strong>Delete advertising ID</strong>.
+        </p>
+      </main>
+
+      <footer class="site-footer">
+        <div>
+          &copy; <span id="copy-year">2026</span>
+          <span class="js-dev-name">Sortora Studio</span>
+        </div>
+        <div class="footer-links">
+          <a href="./index.html">Home</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Use</a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        fetch('./site.json')
+          .then(function (r) {
+            return r.ok ? r.json() : null;
+          })
+          .then(function (data) {
+            if (!data) return;
+            if (data.developerName) {
+              document.querySelectorAll('.js-dev-name').forEach(function (el) {
+                el.textContent = data.developerName;
+              });
+            }
+            if (data.contactEmail) {
+              var btn = document.querySelector('.js-email-btn');
+              if (btn) {
+                btn.href = 'mailto:' + data.contactEmail;
+                btn.textContent = 'Email Support: ' + data.contactEmail;
+              }
+            }
+            var year = document.getElementById('copy-year');
+            if (year && data.copyrightYear) year.textContent = data.copyrightYear;
+          })
+          .catch(function () {});
+      })();
+    </script>
+  </body>
+</html>

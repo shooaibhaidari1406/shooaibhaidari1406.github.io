@@ -1,0 +1,6 @@
+# app-ads.txt for Color Sort Sortora
+# IMPORTANT: Replace pub-XXXXXXXXXXXXXXXX with your real Google AdMob Publisher ID
+# You can find it in AdMob Console -> Apps -> View all apps -> app-ads.txt tab.
+# Keep this file in the ROOT of your GitHub Pages repository (https://YOUR_USERNAME.github.io/app-ads.txt).
+
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
